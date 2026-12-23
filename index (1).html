@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Interaktywna lekcja mechaniki orbitalnej. Poznaj prawa ruchu satelitów i eksperymentuj z orbitą na żywo.">
+  <title>ORBITY — mechanika orbitalna</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#07111f;--bg2:#0a1929;--panel:rgba(15,34,52,.78);--panel2:#10263a;--line:rgba(174,209,231,.14);--text:#eaf4fb;--muted:#9bb2c4;--cyan:#5eead4;--blue:#77b7ff;--orange:#ffbd75;--pink:#ff8fab;--mono:'DM Mono',monospace;--sans:'Manrope',system-ui,sans-serif;--radius:22px;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 75% 4%,rgba(27,91,128,.23),transparent 34%),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(var(--max),calc(100% - 44px));margin-inline:auto}.eyebrow{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}.section{padding:104px 0;position:relative}.section-head{max-width:720px;margin-bottom:38px}.section-head h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;letter-spacing:-.055em;margin:12px 0 15px}.section-head p{color:var(--muted);max-width:650px;margin:0}.accent{color:var(--cyan)}.muted{color:var(--muted)}
+    .topbar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(7,17,31,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em;font-size:14px}.brand-mark{width:29px;height:29px;border:1px solid rgba(94,234,212,.7);border-radius:50%;position:relative;display:grid;place-items:center}.brand-mark:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.brand-mark:after{content:'';position:absolute;width:37px;height:13px;border:1px solid var(--blue);border-radius:50%;transform:rotate(-28deg)}.navlinks{display:flex;align-items:center;gap:28px}.navlinks a{font-size:12px;color:var(--muted);transition:color .2s}.navlinks a:hover,.navlinks a.active{color:var(--cyan)}.nav-cta{padding:10px 16px;border:1px solid rgba(94,234,212,.4);border-radius:999px;color:var(--cyan);font-size:12px;font-weight:700}.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:8px 11px}
+    .hero{min-height:750px;padding:150px 0 95px;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden}.hero:before{content:'';position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 72% 45%,rgba(23,115,146,.22),transparent 38%),linear-gradient(180deg,rgba(7,17,31,.05),var(--bg))}.stars,.stars:before,.stars:after{position:absolute;inset:0;z-index:-2;content:'';background-image:radial-gradient(1px 1px at 10% 18%,#d7faff 95%,transparent),radial-gradient(1px 1px at 32% 67%,#9dc8e9 95%,transparent),radial-gradient(2px 2px at 74% 21%,#fff 95%,transparent),radial-gradient(1px 1px at 87% 72%,#9dc8e9 95%,transparent),radial-gradient(1px 1px at 55% 40%,#fff 95%,transparent),radial-gradient(1px 1px at 21% 83%,#fff 95%,transparent);background-size:420px 360px;opacity:.42;animation:twinkle 7s ease-in-out infinite alternate}.stars:before{transform:translate(95px,40px) scale(1.3);opacity:.5;animation-duration:10s}.stars:after{transform:translate(-45px,90px) scale(.8);opacity:.4;animation-duration:12s}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:25px}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(3.2rem,7.6vw,6.8rem);line-height:.91;letter-spacing:-.085em;margin:23px 0 25px;max-width:700px}.hero h1 span{display:block;color:var(--cyan)}.hero-copy>p{font-size:clamp(15px,1.5vw,18px);color:#afc3d2;max-width:540px;line-height:1.8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{border:1px solid transparent;border-radius:999px;padding:13px 20px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--cyan);color:#042027;box-shadow:0 10px 30px rgba(94,234,212,.16)}.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.025);color:var(--text)}.hero-meta{display:flex;gap:26px;margin-top:48px;color:var(--muted);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.hero-meta strong{color:var(--text);display:block;font:700 19px var(--sans);letter-spacing:-.03em;margin-bottom:3px}.hero-art{height:500px;position:relative;display:grid;place-items:center}.orbit-visual{width:min(100%,520px);aspect-ratio:1;position:relative;animation:float 7s ease-in-out infinite}.orbit-ring{position:absolute;inset:13%;border:1px solid rgba(119,183,255,.28);border-radius:50%;transform:rotate(-27deg) scaleY(.42)}.orbit-ring.r2{inset:5%;border-color:rgba(94,234,212,.2);transform:rotate(36deg) scaleY(.57)}.orbit-ring.r3{inset:23%;border-style:dashed;border-color:rgba(255,189,117,.28);transform:rotate(15deg) scaleY(.8)}.planet{position:absolute;left:50%;top:50%;width:35%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#9be9e5 0,#3a9cad 22%,#176084 56%,#0a2647 76%);box-shadow:inset -18px -20px 35px rgba(2,12,32,.8),0 0 70px rgba(45,180,200,.22)}.planet:before{content:'';position:absolute;inset:20% 5%;border-radius:50%;background:repeating-linear-gradient(165deg,transparent 0 12px,rgba(169,240,229,.13) 13px 17px,transparent 18px 29px);transform:rotate(-18deg);filter:blur(1px)}.planet:after{content:'';position:absolute;inset:-9%;border:1px solid rgba(94,234,212,.2);border-radius:50%;box-shadow:0 0 35px rgba(94,234,212,.13)}.satellite{position:absolute;left:50%;top:7%;width:18px;height:18px;border-radius:5px;background:var(--orange);box-shadow:0 0 23px rgba(255,189,117,.75);animation:satellite 11s linear infinite;transform-origin:0 240px}.satellite:before,.satellite:after{content:'';position:absolute;width:19px;height:8px;background:#7db9cc;border:1px solid rgba(255,255,255,.3);top:5px}.satellite:before{right:13px}.satellite:after{left:13px}.art-caption{position:absolute;right:0;bottom:9%;font:10px var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.art-caption:before{content:'';display:inline-block;width:25px;height:1px;background:var(--cyan);vertical-align:middle;margin-right:9px}.scroll-note{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font:10px var(--mono);letter-spacing:.18em;color:#7892a6;text-transform:uppercase}.scroll-note:after{content:'';display:block;width:1px;height:26px;background:linear-gradient(var(--cyan),transparent);margin:10px auto 0;animation:scrollline 1.8s infinite}
+    .ticker{border-block:1px solid var(--line);background:rgba(11,28,44,.68);overflow:hidden}.ticker-track{display:flex;gap:50px;width:max-content;padding:17px 0;animation:marquee 35s linear infinite;color:#8da8bb;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.ticker-track span:before{content:'✦';color:var(--cyan);margin-right:14px}
+    .concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.concept-card,.panel,.formula-card,.fact-card{background:linear-gradient(145deg,rgba(18,43,63,.85),rgba(9,25,40,.8));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 60px rgba(0,0,0,.12)}.concept-card{padding:25px;min-height:235px;transition:transform .25s,border-color .25s}.concept-card:hover{transform:translateY(-5px);border-color:rgba(94,234,212,.4)}.card-index{font:11px var(--mono);color:var(--cyan)}.concept-card h3{font-size:19px;letter-spacing:-.04em;margin:24px 0 8px}.concept-card p{color:var(--muted);font-size:13px;margin:0}.mini-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(94,234,212,.1);color:var(--cyan);font-size:21px}
+    .equations{display:grid;grid-template-columns:1fr 1fr;gap:15px}.formula-card{padding:27px;position:relative;overflow:hidden}.formula-card:after{content:attr(data-no);position:absolute;right:16px;top:-23px;font:700 100px var(--sans);color:rgba(255,255,255,.025)}.formula-card h3{font-size:15px;margin:0 0 16px}.formula{font:clamp(19px,2.4vw,27px) var(--mono);color:var(--cyan);letter-spacing:-.06em;white-space:nowrap;overflow-x:auto;padding:5px 0 12px}.formula-card p{font-size:12px;color:var(--muted);margin:0}.definitions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.definitions span{font:10px var(--mono);padding:6px 9px;border-radius:7px;background:rgba(255,255,255,.045);color:#b4c9d8}
+    .sim-section{background:linear-gradient(180deg,transparent,rgba(9,28,45,.55),transparent)}.sim-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.75fr);gap:17px;align-items:stretch}.panel{padding:22px}.panel-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:13px}.panel-head h3{font-size:15px;margin:0}.live-pill{font:10px var(--mono);color:var(--cyan);display:flex;align-items:center;gap:7px}.live-pill:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.5s infinite}.canvas-shell{height:395px;border-radius:16px;overflow:hidden;position:relative;background:radial-gradient(ellipse at center,rgba(22,70,94,.42),rgba(3,13,25,.75) 72%);border:1px solid rgba(164,207,230,.1)}canvas{display:block;width:100%;height:100%}.canvas-label{position:absolute;left:15px;top:13px;font:10px var(--mono);color:#7694a8;text-transform:uppercase;letter-spacing:.12em;pointer-events:none}.sim-legend{display:flex;flex-wrap:wrap;gap:17px;margin-top:13px;font:10px var(--mono);color:var(--muted)}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}.sim-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.control-btn{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);padding:9px 14px;color:var(--text);font-size:11px;font-weight:700}.control-btn.primary{background:var(--cyan);color:#062229;border-color:var(--cyan)}.control-btn:hover{border-color:var(--cyan)}.control-panel{display:flex;flex-direction:column;gap:18px}.control-panel .panel{height:100%}.slider-block{margin:20px 0}.slider-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:9px}.slider-head label{font-size:12px;font-weight:700}.slider-value{font:12px var(--mono);color:var(--cyan);white-space:nowrap}.range{width:100%;accent-color:var(--cyan);cursor:pointer}.range-hints{display:flex;justify-content:space-between;font:9px var(--mono);color:#718b9e;margin-top:3px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.metric{padding:12px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}.metric small{display:block;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font-size:19px;letter-spacing:-.04em;margin-top:4px}.metric em{font:10px var(--mono);font-style:normal;color:var(--muted)}.note{font-size:11px;color:var(--muted);line-height:1.7;margin:15px 0 0}.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.preset{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 10px;border-radius:999px;font-size:10px}.preset:hover{color:var(--cyan);border-color:var(--cyan)}
+    .chart-panel{margin-top:17px}.chart-area{height:190px}.chart-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.chart-heading h3{font-size:14px;margin:0}.chart-key{font:9px var(--mono);color:var(--muted)}
+    .insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.insight{padding:27px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(14,34,52,.66)}.insight h3{margin:0 0 10px;font-size:18px}.insight p{margin:0;color:var(--muted);font-size:13px}.insight .big{font:28px var(--mono);color:var(--orange);margin-bottom:10px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}.step{padding:20px;border-top:1px solid rgba(94,234,212,.45);background:rgba(255,255,255,.025)}.step b{font:11px var(--mono);color:var(--cyan)}.step h4{margin:12px 0 6px;font-size:14px}.step p{font-size:11px;color:var(--muted);margin:0}
+    .quiz-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:stretch}.quiz-intro{padding:30px;border-radius:var(--radius);background:linear-gradient(145deg,rgba(23,92,111,.48),rgba(13,37,56,.82));border:1px solid rgba(94,234,212,.2)}.quiz-intro h3{font-size:25px;line-height:1.1;letter-spacing:-.05em;margin:16px 0 12px}.quiz-intro p{font-size:13px;color:#b1c6d3}.quiz{padding:28px}.quiz-count{font:10px var(--mono);color:var(--cyan)}.quiz h3{font-size:18px;margin:10px 0 20px}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;text-align:left;padding:12px 14px;color:#d9e8f2;font-size:12px;transition:border-color .2s,background .2s}.answer:hover{border-color:rgba(94,234,212,.55)}.answer.correct{border-color:var(--cyan);background:rgba(94,234,212,.1)}.answer.wrong{border-color:var(--pink);background:rgba(255,143,171,.08)}.quiz-feedback{min-height:26px;margin-top:13px;font-size:11px;color:var(--muted)}.quiz-next{margin-top:12px}
+    .footer{padding:40px 0;border-top:1px solid var(--line);background:#050d17}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:11px}.footer .brand{color:var(--text)}.footer-note{font:10px var(--mono);letter-spacing:.08em}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:#10283b;color:var(--text);font-size:11px;opacity:0;pointer-events:none;transition:.3s;z-index:99}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @keyframes twinkle{from{opacity:.22}to{opacity:.55}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@keyframes satellite{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--cyan)}}@keyframes scrollline{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.5}50%{transform:scaleY(1);transform-origin:top;opacity:1}}@keyframes marquee{to{transform:translateX(-50%)}}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr 1fr}.hero-art{height:400px}.sim-layout{grid-template-columns:1fr}.control-panel .panel{height:auto}.quiz-wrap{grid-template-columns:1fr}.navlinks{gap:16px}.navlinks a{font-size:11px}}
+    @media(max-width:680px){.wrap{width:min(100% - 30px,var(--max))}.section{padding:74px 0}.nav{height:64px}.menu-btn{display:block}.nav-cta{display:none}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:16px 22px 22px;background:rgba(7,17,31,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.hero{padding:120px 0 65px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:5px}.hero h1{font-size:clamp(3.25rem,16vw,5.3rem)}.hero-art{height:310px;max-width:410px;margin:0 auto;width:100%}.art-caption{right:2%;bottom:3%}.hero-meta{gap:16px;margin-top:30px}.hero-meta strong{font-size:16px}.scroll-note{display:none}.concept-grid{grid-template-columns:1fr}.concept-card{min-height:0}.concept-card h3{margin-top:16px}.equations{grid-template-columns:1fr}.formula-card{padding:22px}.insight-grid,.steps{grid-template-columns:1fr}.canvas-shell{height:330px}.panel{padding:16px}.metric strong{font-size:17px}.footer-inner{align-items:flex-start;flex-direction:column}.quiz{padding:21px}.quiz-intro{padding:24px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#start" aria-label="Orbity — strona główna"><span class="brand-mark"></span> ORBITY <span style="color:var(--muted);font-weight:500;letter-spacing:.04em">/ LAB</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Nawigacja główna">
+        <a href="#podstawy">Podstawy</a><a href="#rownania">Równania</a><a href="#symulator">Symulator</a><a href="#eksperymenty">Eksperymenty</a><a href="#quiz">Quiz</a>
+      </nav>
+      <a class="nav-cta" href="#symulator">Uruchom symulator ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="stars"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Interaktywna podróż przez fizykę · 01 / 05</div>
+          <h1>POZNAJ<br><span>ORBITY.</span></h1>
+          <p>Dlaczego satelita nie spada na Ziemię? Jak niewielka zmiana prędkości zamienia koło w elipsę — albo wysyła obiekt w przestrzeń? Odkryj mechanikę ruchu orbitalnego, eksperymentując na żywo.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#symulator">Otwórz symulator <span>↗</span></a><a class="btn btn-ghost" href="#podstawy">Poznaj teorię <span>↓</span></a></div>
+          <div class="hero-meta"><div><strong>02</strong> prawa Newtona</div><div><strong>01</strong> symulacja 2D</div><div><strong>∞</strong> eksperymentów</div></div>
+        </div>
+        <div class="hero-art" aria-label="Animowana ilustracja planety i satelity">
+          <div class="orbit-visual"><div class="orbit-ring"></div><div class="orbit-ring r2"></div><div class="orbit-ring r3"></div><div class="planet"></div><div class="satellite"></div></div>
+          <div class="art-caption">Grawitacja utrzymuje ruch</div>
+        </div>
+      </div>
+      <div class="scroll-note">Przewiń, aby odkryć</div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Grawitacja</span><span>Prędkość orbitalna</span><span>Energia mechaniczna</span><span>Orbita eliptyczna</span><span>Prawo Keplera</span><span>Grawitacja</span><span>Prędkość orbitalna</span><span>Energia mechaniczna</span><span>Orbita eliptyczna</span><span>Prawo Keplera</span></div></div>
+
+    <section class="section" id="podstawy">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">01 — fundamenty</div><h2>Orbita to <span class="accent">ciągły spadek.</span></h2><p>Satelita nie unika grawitacji. Właśnie dzięki niej zakrzywia tor ruchu i nieustannie „mija” powierzchnię planety. O jego losie decyduje prędkość styczna.</p></div>
+        <div class="concept-grid">
+          <article class="concept-card reveal"><div class="mini-icon">↘</div><div class="card-index">IDEA / 01</div><h3>Grawitacja zakrzywia tor</h3><p>Planeta przyciąga satelitę siłą skierowaną do środka. To przyspieszenie zmienia kierunek wektora prędkości, nawet gdy jego wartość pozostaje stała.</p></article>
+          <article class="concept-card reveal"><div class="mini-icon">⟲</div><div class="card-index">IDEA / 02</div><h3>Prędkość nadaje kształt</h3><p>Przy prędkości kołowej powstaje orbita kołowa. Mniejsza prędkość daje zwykle elipsę przecinającą atmosferę, a większa — elipsę o większym apogeum lub tor ucieczki.</p></article>
+          <article class="concept-card reveal"><div class="mini-icon">⌁</div><div class="card-index">IDEA / 03</div><h3>Energia rozstrzyga</h3><p>Ujemna energia całkowita oznacza orbitę związaną. Zerowa odpowiada granicznej ucieczce parabolicznej, a dodatnia — trajektorii hiperbolicznej.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rownania" style="padding-top:25px">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">02 — matematyka ruchu</div><h2>Cztery równania, <span class="accent">jeden model.</span></h2><p>W modelu dwuciałowym pomijamy opór atmosfery, niesferyczność planety i wpływ innych ciał. Dzięki temu możemy opisać ruch za pomocą kilku prostych zależności.</p></div>
+        <div class="equations">
+          <article class="formula-card reveal" data-no="01"><h3>Prawo powszechnego ciążenia</h3><div class="formula">F = G · M · m / r²</div><p>Siła przyciągania maleje z kwadratem odległości między środkami mas.</p><div class="definitions"><span>G — stała grawitacji</span><span>M, m — masy</span><span>r — odległość</span></div></article>
+          <article class="formula-card reveal" data-no="02"><h3>Prędkość na orbicie kołowej</h3><div class="formula">v = √(μ / r)</div><p>Prędkość kołowa zależy od parametru grawitacyjnego μ = GM i promienia orbity.</p><div class="definitions"><span>μ = GM</span><span>r = R + h</span></div></article>
+          <article class="formula-card reveal" data-no="03"><h3>Prędkość ucieczki</h3><div class="formula">v<sub>esc</sub> = √(2μ / r)</div><p>W idealnym modelu jest to prędkość, przy której energia całkowita wynosi zero.</p><div class="definitions"><span>v<sub>esc</sub> = √2 · v<sub>orb</sub></span></div></article>
+          <article class="formula-card reveal" data-no="04"><h3>Okres obiegu po orbicie kołowej</h3><div class="formula">T = 2π √(r³ / μ)</div><p>Wyższa orbita oznacza dłuższą drogę i mniejszą prędkość, więc okres obiegu rośnie.</p><div class="definitions"><span>T — okres</span><span>r — promień orbity</span><span>μ = GM</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sim-section" id="symulator">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">03 — laboratorium orbitalne</div><h2>Ty ustalasz warunki.<br><span class="accent">Fizyka robi resztę.</span></h2><p>Zmieniaj wysokość, prędkość początkową i siłę grawitacji. Obserwuj tor satelity oraz wektory prędkości i przyspieszenia grawitacyjnego. Model wykorzystuje numeryczne całkowanie równań ruchu.</p></div>
+        <div class="sim-layout">
+          <div>
+            <div class="panel reveal">
+              <div class="panel-head"><h3>TRAJEKTORIA / WIDOK Z GÓRY</h3><span class="live-pill" id="runState">SYMULACJA AKTYWNA</span></div>
+              <div class="canvas-shell"><canvas id="orbitCanvas" aria-label="Symulacja ruchu satelity wokół planety"></canvas><div class="canvas-label">Model 2D · nie zachowuje skali</div></div>
+              <div class="sim-legend"><span><i class="legend-dot" style="background:#5eead4"></i>tor satelity</span><span><i class="legend-dot" style="background:#ffbd75"></i>wektor prędkości v</span><span><i class="legend-dot" style="background:#ff8fab"></i>przyspieszenie g</span></div>
+              <div class="sim-controls"><button class="control-btn primary" id="playBtn">Ⅱ Pauza</button><button class="control-btn" id="resetBtn">↺ Reset</button><button class="control-btn" id="stepBtn">+ Krok czasu</button></div>
+            </div>
+            <div class="panel chart-panel reveal"><div class="chart-heading"><h3>TELEMETRIA / PRZEBIEG RUCHU</h3><span class="chart-key"><span style="color:var(--cyan)">━</span> wysokość · <span style="color:var(--orange)">━</span> prędkość</span></div><div class="chart-area"><canvas id="chartCanvas" aria-label="Wykres wysokości i prędkości satelity w czasie"></canvas></div></div>
+          </div>
+          <aside class="control-panel">
+            <div class="panel reveal">
+              <div class="panel-head"><h3>PARAMETRY MISJI</h3><span class="eyebrow">INPUT / 04</span></div>
+              <div class="slider-block"><div class="slider-head"><label for="altitude">Wysokość nad powierzchnią</label><output class="slider-value" id="altitudeOut">400 km</output></div><input class="range" id="altitude" type="range" min="200" max="20000" step="100" value="400"><div class="range-hints"><span>200 km</span><span>20 000 km</span></div></div>
+              <div class="slider-block"><div class="slider-head"><label for="velocity">Prędkość początkowa</label><output class="slider-value" id="velocityOut">1,00 × vₖ</output></div><input class="range" id="velocity" type="range" min="0.65" max="1.5" step="0.01" value="1"><div class="range-hints"><span>0,65 ×</span><span>1,50 ×</span></div></div>
+              <div class="slider-block"><div class="slider-head"><label for="gravity">Parametr grawitacyjny μ</label><output class="slider-value" id="gravityOut">1,00 × Ziemia</output></div><input class="range" id="gravity" type="range" min="0.5" max="2" step="0.05" value="1"><div class="range-hints"><span>0,5 ×</span><span>2,0 ×</span></div></div>
+              <div class="slider-block"><div class="slider-head"><label for="timeScale">Tempo symulacji</label><output class="slider-value" id="timeOut">8 ×</output></div><input class="range" id="timeScale" type="range" min="1" max="25" step="1" value="8"><div class="range-hints"><span>1 ×</span><span>25 ×</span></div></div>
+              <div class="preset-row"><button class="preset" data-preset="circular">Orbita kołowa</button><button class="preset" data-preset="ellipse">Elipsa</button><button class="preset" data-preset="escape">Ucieczka</button></div>
+              <div class="metric-grid">
+                <div class="metric"><small>Prędkość chwilowa</small><strong id="metricSpeed">7,67</strong><em>km/s</em></div>
+                <div class="metric"><small>Wysokość</small><strong id="metricHeight">400</strong><em>km</em></div>
+                <div class="metric"><small>Prędkość kołowa</small><strong id="metricCircular">7,67</strong><em>km/s</em></div>
+                <div class="metric"><small>Prędkość ucieczki</small><strong id="metricEscape">10,85</strong><em>km/s</em></div>
+                <div class="metric"><small>Okres kołowy</small><strong id="metricPeriod">92</strong><em>min · dla orbity kołowej</em></div>
+                <div class="metric"><small>Energia właściwa</small><strong id="metricEnergy">−29,4</strong><em>MJ/kg</em></div>
+              </div>
+              <p class="note" id="orbitStatus">Stan: orbita kołowa. W modelu idealnym satelita pozostaje na stałej wysokości.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eksperymenty">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="eyebrow">04 — interpretacja</div><h2>Jak czytać <span class="accent">rezultat?</span></h2><p>Obserwuj zmianę toru po niewielkiej zmianie prędkości. W idealnym polu grawitacyjnym kształt trajektorii wynika z energii i momentu pędu obiektu.</p></div>
+        <div class="insight-grid">
+          <article class="insight reveal"><div class="big">v &lt; vₖ</div><h3>Za wolno na koło</h3><p>Jeśli satelita startuje stycznie do orbity z mniejszą prędkością niż kołowa, jego tor staje się elipsą. Punkt startu jest apogeum tej elipsy — w tym modelu perygeum może wypaść wewnątrz planety.</p></article>
+          <article class="insight reveal"><div class="big">vₖ &lt; v &lt; vesc</div><h3>Orbita eliptyczna</h3><p>Większa od prędkości kołowej, ale mniejsza od ucieczki prędkość styczna tworzy elipsę, a punkt startu jest jej perygeum. Satelita oddala się, zwalnia i wraca.</p></article>
+          <article class="insight reveal"><div class="big">v = vesc</div><h3>Granica ucieczki</h3><p>Energia właściwa wynosi zero. W idealnym przypadku tor jest parabolą: obiekt oddala się bez końca, a jego prędkość zbliża się do zera w nieskończoności.</p></article>
+          <article class="insight reveal"><div class="big">v &gt; vesc</div><h3>Trajektoria hiperboliczna</h3><p>Energia jest dodatnia. Obiekt opuszcza pole grawitacyjne z niezerową prędkością w nieskończoności; jego tor ma kształt hiperboli.</p></article>
+        </div>
+        <div class="steps reveal"><article class="step"><b>01 / USTAW</b><h4>Warunki początkowe</h4><p>Wybierz wysokość i współczynnik prędkości względem prędkości kołowej.</p></article><article class="step"><b>02 / OBSERWUJ</b><h4>Wektory i tor</h4><p>Prędkość jest styczna do toru. Przyspieszenie grawitacyjne wskazuje środek planety.</p></article><article class="step"><b>03 / WYJAŚNIJ</b><h4>Energia i geometria</h4><p>Sprawdź, czy energia jest ujemna, zerowa czy dodatnia — i połącz wynik z kształtem orbity.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz" style="padding-top:30px">
+      <div class="wrap quiz-wrap">
+        <div class="quiz-intro reveal"><div class="eyebrow">05 — sprawdź się</div><h3>Czy rozumiesz ruch orbitalny?</h3><p>Trzy krótkie pytania pozwolą sprawdzić, czy potrafisz połączyć prędkość, grawitację i energię z kształtem toru.</p><div class="big" style="font:42px var(--mono);color:var(--cyan);margin-top:28px" id="quizScore">0 / 3</div><div class="muted" style="font:10px var(--mono)">POPRAWNE ODPOWIEDZI</div></div>
+        <div class="panel quiz reveal"><div class="quiz-count" id="quizCount">PYTANIE 01 / 03</div><h3 id="quizQuestion">Co dzieje się z kierunkiem prędkości satelity na orbicie kołowej?</h3><div class="answers" id="answers"><button class="answer" data-answer="0">Pozostaje stały</button><button class="answer" data-answer="1">Ciągle się zmienia</button><button class="answer" data-answer="2">Jest zawsze skierowany do środka planety</button></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite">Wybierz jedną odpowiedź.</div><button class="control-btn primary quiz-next" id="quizNext" disabled>Następne pytanie →</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#start"><span class="brand-mark"></span> ORBITY <span style="color:var(--muted);font-weight:500;letter-spacing:.04em">/ LAB</span></a><span class="footer-note">MECHANIKA ORBITALNA · MODEL DWUCIAŁOWY</span><span>Strona edukacyjna · Fizyka</span></div></footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const MU_EARTH = 3.986004418e14;
+    const EARTH_RADIUS = 6.371e6;
+    const TAU = Math.PI * 2;
+    const orbitCanvas = $('orbitCanvas'), orbitCtx = orbitCanvas.getContext('2d');
+    const chartCanvas = $('chartCanvas'), chartCtx = chartCanvas.getContext('2d');
+    const state = {x:0,y:0,vx:0,vy:0,t:0,trail:[],history:[],running:true,lastFrame:0,raf:0,escaped:false,collided:false};
+    let mu = MU_EARTH, r0 = EARTH_RADIUS + 400000, vCircular = 0, v0 = 0, dpr = Math.min(window.devicePixelRatio || 1,2), stars = [];
+
+    function params(){
+      const altitude = Number($('altitude').value) * 1000;
+      const ratio = Number($('velocity').value);
+      mu = MU_EARTH * Number($('gravity').value);
+      r0 = EARTH_RADIUS + altitude;
+      vCircular = Math.sqrt(mu / r0);
+      v0 = ratio * vCircular;
+      return {altitude,ratio};
+    }
+    function fmt(n, digits=2){return Number(n).toLocaleString('pl-PL',{minimumFractionDigits:digits,maximumFractionDigits:digits});}
+    function resetSimulation(){
+      params();
+      state.x=r0; state.y=0; state.vx=0; state.vy=v0; state.t=0; state.trail=[]; state.history=[]; state.escaped=false; state.collided=false;
+      sample(); syncMetrics(); drawAll();
+    }
+    function accel(x,y){const r2=x*x+y*y;const r=Math.sqrt(r2);const f=-mu/(r2*r);return {x:x*f,y:y*f};}
+    function integrate(dt){
+      // Velocity Verlet: second-order, symplectic integration of Newton's equation.
+      const a0=accel(state.x,state.y);
+      const nx=state.x+state.vx*dt+.5*a0.x*dt*dt;
+      const ny=state.y+state.vy*dt+.5*a0.y*dt*dt;
+      if(Math.hypot(nx,ny) <= EARTH_RADIUS){state.x=nx;state.y=ny;state.collided=true;state.running=false;return;}
+      const a1=accel(nx,ny);
+      state.vx += .5*(a0.x+a1.x)*dt;
+      state.vy += .5*(a0.y+a1.y)*dt;
+      state.x=nx;state.y=ny;state.t+=dt;
+      const radius=Math.hypot(nx,ny);
+      if(radius > r0*18) state.escaped=true;
+      if(state.trail.length===0 || state.t-state.trail[state.trail.length-1].t>Math.max(3,dt*1.4)){
+        state.trail.push({x:nx,y:ny,t:state.t}); if(state.trail.length>1800)state.trail.shift();
+      }
+      if(state.history.length===0 || state.t-state.history[state.history.length-1].t>Math.max(3,dt*1.4))sample();
+    }
+    function sample(){
+      const r=Math.hypot(state.x,state.y),v=Math.hypot(state.vx,state.vy);
+      state.history.push({t:state.t,h:(r-EARTH_RADIUS)/1000,v:v/1000});
+      if(state.history.length>260)state.history.shift();
+    }
+    function energy(){const r=Math.hypot(state.x,state.y),v2=state.vx*state.vx+state.vy*state.vy;return .5*v2-mu/r;}
+    function syncMetrics(){
+      const r=Math.hypot(state.x,state.y),v=Math.hypot(state.vx,state.vy),h=(r-EARTH_RADIUS)/1000;
+      const vc=Math.sqrt(mu/r),ve=Math.sqrt(2*mu/r),period=TAU*Math.sqrt(Math.pow(r,3)/mu)/60;
+      $('altitudeOut').textContent=fmt(Number($('altitude').value),0)+' km';
+      $('velocityOut').textContent=fmt(Number($('velocity').value),2)+' × vₖ';
+      $('gravityOut').textContent=fmt(Number($('gravity').value),2)+' × Ziemia';
+      $('timeOut').textContent=$('timeScale').value+' ×';
+      $('metricSpeed').textContent=fmt(v/1000);$('metricHeight').textContent=fmt(h,0);
+      $('metricCircular').textContent=fmt(vc/1000);$('metricEscape').textContent=fmt(ve/1000);
+      $('metricPeriod').textContent=fmt(period,0);$('metricEnergy').textContent=fmt(energy()/1e6,1);
+      const e=energy();let msg='Stan: orbita związana. Ujemna energia właściwa oznacza, że obiekt nie ma dość energii, by uciec.';
+      if(e>1500)msg='Stan: tor ucieczkowy. Energia właściwa jest dodatnia — obiekt może oddalić się bez powrotu.';
+      else if(Math.abs(e)<=1500)msg='Stan: granica ucieczki. Energia właściwa jest bliska zeru — tor zbliża się do paraboli.';
+      if(Number($('velocity').value)<.98)msg='Stan: elipsa z punktem startu w apogeum. Dalsza część toru może przecinać planetę.';
+      if(Number($('velocity').value)>1.02 && e<0)msg='Stan: elipsa z punktem startu w perygeum. Satelita oddala się, zwalnia i wraca.';
+      if(state.collided)msg='Koniec symulacji: tor przecina powierzchnię planety. W rzeczywistości obiekt wszedłby w atmosferę lub uderzył w powierzchnię.';
+      if(state.escaped)msg='Obiekt oddalił się daleko od planety. Zwiększ skalę czasu lub zresetuj eksperyment.';
+      $('orbitStatus').textContent=msg;
+    }
+    function resizeCanvas(canvas,ctx){
+      const rect=canvas.getBoundingClientRect();const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
+      const ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);return {w,h};
+    }
+    function arrow(ctx,x1,y1,x2,y2,color,label){
+      const dx=x2-x1,dy=y2-y1,a=Math.atan2(dy,dx),head=7;
+      ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-head*Math.cos(a-.45),y2-head*Math.sin(a-.45));ctx.lineTo(x2-head*Math.cos(a+.45),y2-head*Math.sin(a+.45));ctx.closePath();ctx.fill();
+      ctx.font='11px "DM Mono", monospace';ctx.fillText(label,x2+7,y2-7);
+    }
+    function drawOrbit(){
+      const {w,h}=resizeCanvas(orbitCanvas,orbitCtx),ctx=orbitCtx,cx=w/2,cy=h/2;
+      ctx.clearRect(0,0,w,h);
+      const rad=Math.min(w,h)*.42;
+      const maxR=Math.max(r0*2.25,Math.hypot(state.x,state.y)*1.22,EARTH_RADIUS*2.15);
+      const scale=rad/maxR,px=x=>cx+x*scale,py=y=>cy-y*scale;
+      // Subtle star field, deterministic for a stable scene.
+      if(stars.length===0){let seed=219;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<95;i++)stars.push({x:rnd(),y:rnd(),r:.35+rnd()*1.1,a:.15+rnd()*.45});}
+      stars.forEach(s=>{ctx.globalAlpha=s.a;ctx.fillStyle='#b9e4f3';ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,TAU);ctx.fill();});ctx.globalAlpha=1;
+      // Orbit reference circle and radial grid.
+      ctx.strokeStyle='rgba(134,186,211,.13)';ctx.lineWidth=1;ctx.setLineDash([4,7]);ctx.beginPath();ctx.arc(cx,cy,r0*scale,0,TAU);ctx.stroke();ctx.setLineDash([]);
+      for(let i=1;i<=3;i++){ctx.strokeStyle='rgba(134,186,211,.055)';ctx.beginPath();ctx.arc(cx,cy,rad*i/3,0,TAU);ctx.stroke();}
+      // Trajectory.
+      if(state.trail.length>1){ctx.beginPath();state.trail.forEach((p,i)=>{const x=px(p.x),y=py(p.y);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle='#5eead4';ctx.lineWidth=1.7;ctx.shadowColor='rgba(94,234,212,.42)';ctx.shadowBlur=9;ctx.stroke();ctx.shadowBlur=0;}
+      // Planet glow and body.
+      const pr=Math.max(7,EARTH_RADIUS*scale);
+      const glow=ctx.createRadialGradient(cx,cy,pr*.7,cx,cy,pr*2.6);glow.addColorStop(0,'rgba(49,168,190,.28)');glow.addColorStop(1,'rgba(49,168,190,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,pr*2.6,0,TAU);ctx.fill();
+      const planet=ctx.createRadialGradient(cx-pr*.35,cy-pr*.4,pr*.08,cx+pr*.15,cy+pr*.1,pr);planet.addColorStop(0,'#83d9d4');planet.addColorStop(.38,'#267f9e');planet.addColorStop(1,'#0a2947');ctx.fillStyle=planet;ctx.beginPath();ctx.arc(cx,cy,pr,0,TAU);ctx.fill();
+      // Satellite and scaled vectors (directions are physical; lengths are illustrative).
+      const sx=px(state.x),sy=py(state.y);ctx.save();ctx.translate(sx,sy);ctx.rotate(-Math.atan2(state.vy,state.vx));ctx.fillStyle='#ffbd75';ctx.shadowColor='#ffbd75';ctx.shadowBlur=14;ctx.fillRect(-6,-5,12,10);ctx.shadowBlur=0;ctx.fillStyle='#84c5dc';ctx.fillRect(-17,-3,10,6);ctx.fillRect(7,-3,10,6);ctx.restore();
+      const vLen=Math.min(62,Math.max(30,rad*.18)),vMag=Math.hypot(state.vx,state.vy)||1;arrow(ctx,sx,sy,sx+(state.vx/vMag)*vLen,sy-(state.vy/vMag)*vLen,'#ffbd75','v');
+      const a=accel(state.x,state.y),aMag=Math.hypot(a.x,a.y)||1,aLen=Math.min(47,Math.max(24,rad*.13));arrow(ctx,sx,sy,sx+(a.x/aMag)*aLen,sy-(a.y/aMag)*aLen,'#ff8fab','g');
+      ctx.fillStyle='rgba(212,234,245,.75)';ctx.font='10px "DM Mono", monospace';ctx.fillText('PLANETA',cx+pr+8,cy+4);
+      ctx.fillStyle='#ffbd75';ctx.fillText('SATELITA',Math.min(w-74,sx+14),Math.max(15,sy-16));
+      if(state.escaped){ctx.fillStyle='rgba(255,189,117,.8)';ctx.font='10px "DM Mono", monospace';ctx.fillText('TOR UCIECZKOWY',13,h-14);}
+    }
+    function drawChart(){
+      const {w,h}=resizeCanvas(chartCanvas,chartCtx),ctx=chartCtx;ctx.clearRect(0,0,w,h);
+      const pad={l:42,r:42,t:17,b:28},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+      ctx.font='9px "DM Mono", monospace';ctx.fillStyle='#8098a9';ctx.strokeStyle='rgba(160,194,214,.12)';ctx.lineWidth=1;
+      for(let i=0;i<=4;i++){const y=pad.t+ph*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((100-i*25)+'%',5,y+3);}
+      ctx.fillStyle='#5eead4';ctx.fillText('WYS.',pad.l,10);ctx.fillStyle='#ffbd75';ctx.fillText('PRĘD.',w-38,10);
+      const data=state.history;if(data.length<2)return;
+      const hVals=data.map(d=>d.h),vVals=data.map(d=>d.v),hMin=Math.min(...hVals,0),hMax=Math.max(...hVals,100),vMin=Math.min(...vVals,0),vMax=Math.max(...vVals,.1);
+      const line=(key,min,max,color)=>{ctx.beginPath();data.forEach((d,i)=>{const x=pad.l+(i/(Math.max(1,data.length-1)))*pw;const val=d[key];const y=pad.t+ph-(val-min)/(max-min||1)*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();};
+      line('h',hMin,hMax,'#5eead4');line('v',vMin,vMax,'#ffbd75');
+      ctx.fillStyle='#8098a9';ctx.fillText('czas →',w/2-20,h-5);
+    }
+    function drawAll(){drawOrbit();drawChart();}
+    function tick(now){
+      if(!state.running){state.raf=0;return;}
+      if(!state.lastFrame)state.lastFrame=now;
+      const elapsed=Math.min((now-state.lastFrame)/1000,.05);state.lastFrame=now;
+      const total=elapsed*120*Number($('timeScale').value),steps=Math.max(1,Math.ceil(total/15)),dt=total/steps;
+      for(let i=0;i<steps && state.running;i++)integrate(dt);
+      syncMetrics();drawAll();
+      if(state.collided){state.running=false;updateRunButton();return;}
+      state.raf=requestAnimationFrame(tick);
+    }
+    function updateRunButton(){ $('playBtn').textContent=state.running?'Ⅱ Pauza':'▶ Start';$('runState').textContent=state.running?'SYMULACJA AKTYWNA':'SYMULACJA WSTRZYMANA';$('runState').style.color=state.running?'var(--cyan)':'var(--orange)'; }
+    function start(){if(state.collided||state.escaped)resetSimulation();state.running=true;state.lastFrame=0;updateRunButton();if(!state.raf)state.raf=requestAnimationFrame(tick);}
+    function pause(){state.running=false;updateRunButton();}
+    $('playBtn').addEventListener('click',()=>state.running?pause():start());
+    $('resetBtn').addEventListener('click',()=>{pause();resetSimulation();updateRunButton();});
+    $('stepBtn').addEventListener('click',()=>{pause();for(let i=0;i<12;i++)integrate(5);syncMetrics();drawAll();updateRunButton();});
+    ['altitude','velocity','gravity'].forEach(id=>$(id).addEventListener('input',()=>{pause();resetSimulation();updateRunButton();}));
+    $('timeScale').addEventListener('input',syncMetrics);
+    document.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+      const preset=btn.dataset.preset;
+      $('altitude').value=preset==='escape'?1000:preset==='ellipse'?20000:400;
+      $('velocity').value=preset==='circular'?1:preset==='ellipse'?.88:1.42;
+      $('gravity').value=1;
+      pause();resetSimulation();updateRunButton();showToast(preset==='circular'?'Ustawiono prędkość kołową.':preset==='ellipse'?'Ustawiono tor eliptyczny.':'Ustawiono prędkość bliską ucieczce.');
+    }));
+
+    // Responsive canvas redraw and navigation.
+    let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawAll,100)});
+    const menuBtn=$('menuBtn'),navlinks=$('navlinks');menuBtn.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
+    navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    const sections=[...document.querySelectorAll('main section[id]')],navAnchors=[...navlinks.querySelectorAll('a')];
+    const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navAnchors.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navObserver.observe(s));
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+    function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+
+    // Three-question knowledge check.
+    const questions=[
+      {q:'Co dzieje się z kierunkiem prędkości satelity na orbicie kołowej?',a:['Pozostaje stały','Ciągle się zmienia','Jest zawsze skierowany do środka planety'],correct:1,why:'Wektor prędkości jest styczny do toru. Na orbicie kołowej jego kierunek zmienia się w każdej chwili.'},
+      {q:'Co oznacza ujemna energia właściwa w modelu dwuciałowym?',a:['Obiekt jest związany grawitacyjnie','Obiekt na pewno uderzy w planetę','Grawitacja przestaje działać'],correct:0,why:'Ujemna energia całkowita oznacza orbitę związaną — bez dodatkowej energii obiekt nie ucieknie do nieskończoności.'},
+      {q:'Jak zmieni się prędkość kołowa, jeśli promień orbity wzrośnie?',a:['Wzrośnie','Nie zmieni się','Zmniejszy się'],correct:2,why:'v = √(μ/r), więc większy promień oznacza mniejszą prędkość kołową.'}
+    ];
+    let qIndex=0,score=0,answered=false;
+    function renderQuestion(){const q=questions[qIndex];$('quizCount').textContent=`PYTANIE 0${qIndex+1} / 03`;$('quizQuestion').textContent=q.q;$('quizFeedback').textContent='Wybierz jedną odpowiedź.';$('quizNext').disabled=true;$('quizNext').textContent=qIndex===2?'Zobacz wynik ↗':'Następne pytanie →';$('answers').innerHTML='';answered=false;q.a.forEach((ans,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=ans;b.dataset.answer=i;b.addEventListener('click',()=>chooseAnswer(i,b));$('answers').appendChild(b)});}
+    function chooseAnswer(i,button){if(answered)return;answered=true;const q=questions[qIndex];const buttons=[...$('answers').querySelectorAll('button')];buttons.forEach((b,index)=>{b.disabled=true;if(index===q.correct)b.classList.add('correct')});if(i===q.correct){score++;$('quizFeedback').textContent='Dobrze. '+q.why;}else{button.classList.add('wrong');$('quizFeedback').textContent='Nie tym razem. '+q.why;}$('quizScore').textContent=score+' / 3';$('quizNext').disabled=false;}
+    $('quizNext').addEventListener('click',()=>{if(!answered)return;if(qIndex<2){qIndex++;renderQuestion()}else{qIndex=0;score=0;$('quizScore').textContent='0 / 3';renderQuestion();showToast('Quiz zresetowany — spróbuj ponownie.')}});
+
+    resetSimulation();updateRunButton();start();renderQuestion();
+  })();
+  </script>
+</body>
+</html>
